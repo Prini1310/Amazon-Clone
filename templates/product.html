@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="product-detail">
+  <div class="product-detail-left">
+    <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.title }}">
+  </div>
+  <div class="product-detail-right">
+    <h2>{{ product.title }}</h2>
+    <p class="price">₹{{ '%.2f'|format(product.price) }}</p>
+    <p class="desc">{{ product.desc }}</p>
+    <div class="buy-actions">
+      <button class="btn large">Add to Cart</button>
+      <a class="btn outline" href="{{ url_for('index') }}">Continue shopping</a>
+    </div>
+  </div>
+</article>
+{% endblock %}

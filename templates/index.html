@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="sidebar">
+  <div class="categories">
+    <h3>Categories</h3>
+    <div class="category-list">
+      <a class="category-chip" href="{{ url_for('index') }}">All <span class="category-count">({{ (products|length) }})</span></a>
+      {% for c in categories %}
+        <a class="category-chip" href="{{ url_for('index') }}?category={{ c }}">{{ c }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<section class="catalog">
+  <div class="catalog-header">
+    <h1>Products</h1>
+    <div class="catalog-controls">
+      <small>{{ products|length }} items</small>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    {% for p in products %}
+      <article class="product-card" tabindex="0">
+        <a class="product-link" href="{{ url_for('product_detail', pid=p.id) }}">
+          <div class="product-image">
+            <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.title }}">
+          </div>
+        </a>
+
+        <div class="product-info">
+          <h4 class="product-title"><a href="{{ url_for('product_detail', pid=p.id) }}">{{ p.title }}</a></h4>
+          <p class="product-desc">{{ p.desc }}</p>
+          <div class="product-bottom">
+            <span class="price">₹{{ '%.2f'|format(p.price) }}</span>
+            <div class="card-actions">
+              <a class="btn small" href="{{ url_for('product_detail', pid=p.id) }}">View</a>
+              <button class="btn small primary">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
